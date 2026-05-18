@@ -1,0 +1,62 @@
+{
+  "manifest_version": 1,
+  "id": "com.mcpstudio.gmail",
+  "name": "Gmail",
+  "version": "0.0.1",
+  "description": "Control Gmail from your assistant — list unread messages, read, search, draft, send, and trash emails via the Gmail API.",
+  "mcp": {
+    "transport": "stdio",
+    "command": "node",
+    "args": ["./dist/server.js"],
+    "env": {
+      "GOOGLE_ACCESS_TOKEN": "${secrets.gmail_oauth.access_token}"
+    }
+  },
+  "install": [
+    { "shell": "npm install" },
+    { "shell": "npm run build" }
+  ],
+  "auth": {
+    "type": "oauth2_pkce",
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "scopes": ["https://www.googleapis.com/auth/gmail.modify"],
+    "client_id": "",
+    "redirect": "loopback",
+    "store_as": "gmail_oauth",
+    "fields": [
+      { "key": "client_id", "label": "Google OAuth Client ID", "secret": false },
+      { "key": "client_secret", "label": "Google OAuth Client Secret", "secret": true }
+    ]
+  },
+  "permissions": {
+    "network": ["oauth2.googleapis.com", "gmail.googleapis.com", "www.googleapis.com"],
+    "secrets": ["gmail_oauth"]
+  },
+  "quick_commands": [
+    {
+      "trigger": "unread",
+      "description": "List unread emails in the inbox",
+      "tool": "list_unread",
+      "arg_key": "max_results"
+    },
+    {
+      "trigger": "search_email",
+      "description": "Search Gmail with a query (uses Gmail search operators)",
+      "tool": "search_emails",
+      "arg_key": "query"
+    },
+    {
+      "trigger": "send_email",
+      "description": "Send an email via Gmail",
+      "tool": "send_email",
+      "context_requirements": [
+        { "key": "to", "type": "text", "label": "To", "required": true, "placeholder": "recipient@example.com" },
+        { "key": "subject", "type": "text", "label": "Subject", "required": true },
+        { "key": "body", "type": "text", "label": "Body", "required": true },
+        { "key": "cc", "type": "text", "label": "Cc", "required": false },
+        { "key": "bcc", "type": "text", "label": "Bcc", "required": false }
+      ]
+    }
+  ]
+}

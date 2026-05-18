@@ -1,0 +1,4 @@
+# MCP Studio Builder — private session log
+.build-session.json
+node_modules/
+dist/
