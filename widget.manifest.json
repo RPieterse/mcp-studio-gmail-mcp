@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "com.mcpstudio.gmail",
   "name": "Gmail",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Control Gmail from your assistant — list unread messages, read, search, draft, send, and trash emails via the Gmail API.",
   "mcp": {
     "transport": "stdio",
