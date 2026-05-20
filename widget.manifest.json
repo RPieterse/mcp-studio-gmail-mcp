@@ -38,13 +38,15 @@
       "trigger": "unread",
       "description": "List unread emails in the inbox",
       "tool": "list_unread",
-      "arg_key": "max_results"
+      "arg_key": "max_results",
+      "platforms": ["desktop", "mobile", "cli"]
     },
     {
       "trigger": "search_email",
       "description": "Search Gmail with a query (uses Gmail search operators)",
       "tool": "search_emails",
-      "arg_key": "query"
+      "arg_key": "query",
+      "platforms": ["desktop", "mobile", "cli"]
     },
     {
       "trigger": "send_email",
@@ -56,7 +58,8 @@
         { "key": "body", "type": "text", "label": "Body", "required": true },
         { "key": "cc", "type": "text", "label": "Cc", "required": false },
         { "key": "bcc", "type": "text", "label": "Bcc", "required": false }
-      ]
+      ],
+      "platforms": ["desktop", "mobile", "cli"]
     }
   ]
 }
